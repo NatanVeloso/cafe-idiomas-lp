@@ -39,11 +39,15 @@ const stats = [
 ];
 
 function useCountUp(target: number, start: boolean, duration = 1800, delay = 0) {
-  const [count, setCount] = useState(0);
+  // Começa no número final: é o que vai no HTML pré-renderizado e o que o Google lê (ele não
+  // rola a página, então o contador nunca dispararia). O cartão fica invisível até entrar na
+  // tela; aí volta a zero e conta, como antes.
+  const [count, setCount] = useState(target);
 
   useEffect(() => {
     if (!start) return;
 
+    setCount(0);
     let frame = 0;
     const timeout = setTimeout(() => {
       let t0: number | null = null;
