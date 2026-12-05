@@ -9,12 +9,20 @@
  * Cada HTML marca a variante em `<div id="root" data-variant="...">`. Título, description e
  * Open Graph ficam no próprio HTML (os robôs do WhatsApp/Facebook não executam JS).
  *
+ * O conteúdo também sai pronto no HTML: o build pré-renderiza as três páginas
+ * (`src/entry-server.tsx` + `scripts/prerender.mjs`) e o navegador só hidrata (`main.tsx`).
+ * Por isso nada no render pode depender de `window`/`document`: use efeitos.
+ *
  * Os textos da variante `geral` são os da home: mexeu neles, mudou a home.
  */
 export type Variant = 'geral' | 'ingles' | 'frances';
 
 function readVariant(): Variant {
-  const v = typeof document !== 'undefined' ? document.getElementById('root')?.dataset.variant : undefined;
+  // No navegador vem do HTML; no pré-render do build (`scripts/prerender.mjs`), da variável global.
+  const v =
+    typeof document !== 'undefined'
+      ? document.getElementById('root')?.dataset.variant
+      : (globalThis as { __CAFE_VARIANT__?: string }).__CAFE_VARIANT__;
   return v === 'ingles' || v === 'frances' ? v : 'geral';
 }
 
@@ -46,7 +54,7 @@ type Copy = {
 
 const COPY: Record<Variant, Copy> = {
   geral: {
-    heroBadge: 'Aulas ao vivo · Inglês e Francês',
+    heroBadge: 'Escola de Inglês e Francês · Aulas ao vivo',
     heroTitle: 'Aprenda Inglês e Francês com Naturalidade e Segurança',
     heroAccent: ['Naturalidade', 'Segurança'],
     heroSubtitle:
@@ -57,7 +65,7 @@ const COPY: Record<Variant, Copy> = {
     coursesTitle: 'Cursos e Planos',
   },
   ingles: {
-    heroBadge: 'Aulas ao vivo · Curso de Inglês',
+    heroBadge: 'Escola de Inglês online · Aulas ao vivo',
     heroTitle: 'Destrave seu Inglês e Fale com Segurança',
     heroAccent: ['Destrave', 'Segurança'],
     heroSubtitle:
@@ -68,7 +76,7 @@ const COPY: Record<Variant, Copy> = {
     coursesTitle: 'Planos do Curso de Inglês',
   },
   frances: {
-    heroBadge: 'Aulas ao vivo · Curso de Francês',
+    heroBadge: 'Escola de Francês online · Aulas ao vivo',
     heroTitle: 'Aprenda Francês do Zero e Converse com Confiança',
     heroAccent: ['Converse', 'Confiança'],
     heroSubtitle:

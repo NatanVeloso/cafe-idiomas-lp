@@ -65,7 +65,8 @@ export default function Footer() {
               {SCHOOL_LEGAL.privacyEmail}
             </a>
           </p>
-          <p>&copy; {new Date().getFullYear()} Café Idiomas. Todos os direitos reservados.</p>
+          {/* O ano do build pode diferir do ano do navegador na virada: não é erro de hidratação. */}
+          <p suppressHydrationWarning>&copy; {new Date().getFullYear()} Café Idiomas. Todos os direitos reservados.</p>
         </div>
       </div>
     </footer>

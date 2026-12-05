@@ -5,7 +5,7 @@ import { copy, IS_LANGUAGE_PAGE, PAGE_LANGUAGE, whatsappMessage } from '../varia
 
 const phoneNumber = '553499690446';
 
-type Plan = { frequency: string; price: string; period: string };
+import { PLANOS_DUPLA, PLANOS_VIP, type Plan } from '../planos';
 
 type Course = {
   id?: string;
@@ -28,10 +28,7 @@ const courses: Course[] = [
       'Olá! Vim pelo site Café Idiomas e gostaria de saber mais sobre o Plano Dupla.',
       (curso) => `Olá! Vim pelo site Café Idiomas e gostaria de saber mais sobre o Plano Dupla de ${curso}.`,
     ),
-    plans: [
-      { frequency: '1x por semana', price: 'R$ 320', period: 'por pessoa/mês' },
-      { frequency: '2x por semana', price: 'R$ 580', period: 'por pessoa/mês' },
-    ],
+    plans: PLANOS_DUPLA,
     features: [
       'Aprendizado com troca entre alunos',
       'Ideal para amigos, casais ou familiares',
@@ -51,10 +48,7 @@ const courses: Course[] = [
       'Olá! Vim pelo site Café Idiomas e gostaria de saber mais sobre o Plano VIP.',
       (curso) => `Olá! Vim pelo site Café Idiomas e gostaria de saber mais sobre o Plano VIP de ${curso}.`,
     ),
-    plans: [
-      { frequency: '1x por semana', price: 'R$ 455', period: 'por mês' },
-      { frequency: '2x por semana', price: 'R$ 860', period: 'por mês' },
-    ],
+    plans: PLANOS_VIP,
     features: [
       'Aulas particulares ao vivo e online',
       'Maior flexibilidade de ritmo e conteúdo',
