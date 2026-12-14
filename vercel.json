@@ -17,6 +17,14 @@
       "destination": "/frances/index.html"
     },
     {
+      "source": "/links-bio",
+      "destination": "/links-bio/index.html"
+    },
+    {
+      "source": "/links-bio/",
+      "destination": "/links-bio/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
